@@ -1,0 +1,85 @@
+services:
+  - type: web
+    name: sali-ethiopia
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: "SALI Ethiopia"
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        value: https://sali-ethiopia.onrender.com
+
+      # Database — auto-wired from the Render PostgreSQL below
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        fromDatabase:
+          name: sali-db
+          property: connectionString
+      - key: DB_SSLMODE
+        value: require
+
+      # Session / Cache / Queue — all in DB (no Redis needed on free tier)
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: sync
+
+      # Logging
+      - key: LOG_CHANNEL
+        value: errorlog
+      - key: LOG_LEVEL
+        value: warning
+
+      # Filesystem
+      - key: FILESYSTEM_DISK
+        value: local
+
+      # Mail — fill in your real values in the Render dashboard
+      - key: MAIL_MAILER
+        value: smtp
+      - key: MAIL_HOST
+        sync: false
+      - key: MAIL_PORT
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAIL_PASSWORD
+        sync: false
+      - key: MAIL_FROM_ADDRESS
+        value: hello@sali-ethiopia.onrender.com
+      - key: MAIL_FROM_NAME
+        value: "SALI Ethiopia"
+
+      # Notifications (optional — add values in dashboard)
+      - key: INQUIRY_EMAIL_RECIPIENT
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: ADMIN_WHATSAPP_NUMBER
+        sync: false
+      - key: TWILIO_SID
+        sync: false
+      - key: TWILIO_TOKEN
+        sync: false
+      - key: TWILIO_FROM
+        sync: false
+      - key: SMS_TO
+        sync: false
+
+databases:
+  - name: sali-db
+    plan: free
+    databaseName: sali
+    user: sali_user

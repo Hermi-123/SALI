@@ -1,0 +1,103 @@
+@charset "utf-8"; 
+
+/* Color Variables and Main Styles */
+:root {
+  --color: #002E72;
+}
+
+.head-nav .nav-ul>li#lipartner-grow>a,
+.head-nav .nav-ul>li#liservice-center>a {
+  pointer-events: none;
+}
+
+.head-nav .nav-ul>li#lihome>a {
+  text-transform: uppercase;
+}
+
+.head-left .item em,
+.head-share ul a:hover,
+.home-choose .right ul li em {
+  color: #fff !important;
+}
+
+.home-icon {
+  background: #fff;
+}
+
+.home-cate .list li .title {
+  background: linear-gradient(0deg, #cccccccc 0, rgba(0,0,0,0) 100%);
+  color: var(--hovercolor);
+}
+
+iframe {
+  height: revert-layer;
+}
+
+footer .foot-bot {
+  background: var(--color);
+}
+
+.head-nav .nav-ul>li#linewslist-1>a {
+  pointer-events: none;
+}
+
+/* Home Page Specific Overrides */
+.home-projects::before {
+  height: 100%;
+}
+
+@media (min-width:769px) {
+  .home-projects {
+    padding-bottom: 5%;
+  }
+}
+
+.home-choose,
+.home-projects::before {
+  background: var(--color) !important;
+}
+
+.home-banner .swiper-slide>a::after {
+  display: none;
+}
+
+.home-cate .list li .title {
+  background: initial;
+}
+
+/* Inner Page & Contact Specific Overrides */
+.common-main>.l-wrap {
+  max-width: 100%;
+  padding: 0;
+}
+
+.contactlist {
+  max-width: 1230px;
+  padding: 0 15px;
+}
+
+.contactbox .contactimg::before {
+  background: var(--color);
+}
+
+.contactbox .contactimg .p2 span {
+  color: #fff;
+}
+
+.contactbox .contactimg .list li em {
+  color: #fff;
+}
+
+.lang-drop.active {
+  display: block !important;
+}
+
+.lang-wrap li .lang-en,
+.lang-wrap li .lang-am,
+.head-lang .lang-en,
+.head-lang .lang-am,
+.lang-en,
+.lang-am {
+  background: transparent !important;
+  box-shadow: none !important;
+}

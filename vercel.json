@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "public/index.php",
+      "use": "vercel-php@0.9.0",
+      "config": {
+        "runtime": "php-8.3",
+        "installer": "composer"
+      }
+    },
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "public/build"
+      }
+    }
+  ],
+  "routes": [
+    {
+    "src": "/(.*\\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot|webp|json))",
+      "dest": "/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/public/index.php"
+    }
+  ],
+  "env": {
+    "APP_NAME": "SALI Ethiopia",
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "APP_LOCALE": "en",
+    "APP_FALLBACK_LOCALE": "en",
+    "LOG_CHANNEL": "errorlog",
+    "LOG_LEVEL": "warning",
+    "DB_CONNECTION": "mysql",
+    "SESSION_DRIVER": "cookie",
+    "QUEUE_CONNECTION": "sync",
+    "CACHE_STORE": "database",
+    "MAIL_MAILER": "smtp",
+    "FILESYSTEM_DISK": "local"
+  }
+}
